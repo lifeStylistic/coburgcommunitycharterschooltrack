@@ -18,8 +18,25 @@ window.SITE_READY = true;
     requestAnimationFrame(function () { requestAnimationFrame(heroIn); });
   }
 
-  /* ---------- reveal on scroll (text and photography only; technical figures never move) ---------- */
-  var els = document.querySelectorAll('main .rv, main .rv-f, main .settle');
+  /* ---------- float-in blocks (James, 8 Dec 2026): cards, figures, tables and panels slide in as you scroll,
+     alternating left / right, staggered within each row. Images are never cropped or covered. ---------- */
+  var blocks = document.querySelectorAll('main section:not(.hero) .wrap > :not(.head):not(script):not(style), ' +
+    'main .figs > *, main .go-grid > *, main .cards > *, main .docs > *, main .phases > *, main .stats > *, ' +
+    'main .cp fieldset, main .cp .sum, main .cp-det');
+  var side = 0;
+  for (var b = 0; b < blocks.length; b++) {
+    var el = blocks[b];
+    if (el.classList.contains('rv') || el.classList.contains('rv-f') || el.closest('.mv')) continue;
+    if (el.querySelector('.mv')) continue;
+    el.classList.add('mv');
+    var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+    if (el.matches('table, .tbl-wrap, details, .cp-det')) el.classList.add('up');
+    else if (side++ % 2) el.classList.add('from-r');
+    el.style.setProperty('--d', Math.min(sib, 5) * 90 + 'ms');
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var els = document.querySelectorAll('main .rv, main .rv-f, main .settle, main .mv');
   if (reduce || !('IntersectionObserver' in window)) {
     for (var j = 0; j < els.length; j++) els[j].classList.add('in');
   } else {
@@ -31,7 +48,7 @@ window.SITE_READY = true;
     for (var k = 0; k < els.length; k++) io.observe(els[k]);
     /* anything a reader tabs into must never stay hidden */
     document.addEventListener('focusin', function (e) {
-      var t = e.target.closest && e.target.closest('.rv, .rv-f, .settle');
+      var t = e.target.closest && e.target.closest('.rv, .rv-f, .settle, .mv');
       if (t) t.classList.add('in');
     });
   }

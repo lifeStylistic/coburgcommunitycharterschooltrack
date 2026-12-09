@@ -437,6 +437,33 @@ td .small,th .small{font-weight:400;letter-spacing:0;text-transform:none;opacity
 .two .tbl-wrap table.data{min-width:0}
 .rent-rev{margin-top:44px}.rent-rev h3{font:900 clamp(20px,2.6vw,26px)/1.15 var(--head);margin:0 0 var(--s-2);color:#fff}.rent-rev .bignums{margin-bottom:22px}.rent-rev td .small{color:#cfc7dc;font-size:13px}
 
+/* ===== Motion and soft corners (James, 8 Dec 2026: "too static", "round or soften the sharp corners") =====
+   Blocks float in as you scroll, alternating from the left and the right, with a short stagger.
+   site.js tags the blocks (.mv / .mv.from-r); reduced-motion users see everything at once. */
+:root{--r-lg:18px;--r-md:12px;--r-sm:8px}
+.js .rv{transform:translate3d(-64px,0,0)}
+.js .rv-f{transform:translate3d(0,36px,0)}
+.js .mv{opacity:0;transform:translate3d(-72px,0,0);transition:opacity .8s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0ms);will-change:transform,opacity}
+.js .mv.from-r{transform:translate3d(72px,0,0)}
+.js .mv.up{transform:translate3d(0,48px,0) scale(.985)}
+.js .mv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .mv{opacity:1!important;transform:none!important;transition:none!important}}
+/* soft corners */
+main img,main .fig-img,main .fig,main figure,main .photo img{border-radius:var(--r-lg)}
+main .fig,main figure{overflow:hidden}
+.hero img,.hero .hero-media,.hero figure{border-radius:0}
+.opt-card,.go-card,.doc-group,.phase,.summary,.risk,.panel,.scope,.study,.feas-sum,.stats > *,.tbl-wrap,.compare,
+.data,.option,.sum,.cp-det,fieldset,details,aside{border-radius:var(--r-lg)}
+.tbl-wrap,.compare{overflow:hidden}
+.cta,button,.btn,.go,nav a,.v-bar button,.v-open,input[type=checkbox]{border-radius:var(--r-sm)}
+nav a.cta{border-radius:999px}
+.banner{border-radius:0}
+.kicker::before{border-radius:3px}
+.go-card,.opt-card,.doc-group a{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.go-card:hover,.opt-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(16,12,22,.12)}
+
 /* accent colours from the track colour */
 :root{--purple:#9e1b32;--purple-hi:#d0465f;--lavender:#f2d0d7}
 .hero .kicker,.dark .kicker,.photo-band .kicker,.panel h3,.doc-group h3,.phase h3 span{color:#f2d0d7}
+.note,.who,.risk,.fig-cap,.banner-note,.study-grid > *{border-radius:var(--r-md)}
+@media print{.js .mv,.js .rv,.js .rv-f,.js .settle img{opacity:1!important;transform:none!important;transition:none!important}}
