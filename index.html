@@ -10,7 +10,7 @@
 <a class='skip' href='#main'>Skip to content</a>
 <header class='top'><div class='wrap'>
 <a class='brand' href='index.html' aria-label='Project home'><strong>Beynon Sports | FieldTurf | Tarkett Sports</strong><span>Coburg Community Charter School<br>Track And Grass Field</span></a>
-<nav aria-label='Pages'><a href='options.html'>Options</a><a href='budget.html'>Budget</a><a href='feasibility.html'>Site & feasibility</a><a href='next-steps.html'>Next steps</a><a class='cta' href='documents.html'>Documents</a></nav>
+<nav aria-label='Pages'><a href='index.html#planner'>Cost planner</a><a href='options.html'>Options</a><a href='budget.html'>Budget</a><a href='feasibility.html'>Site & feasibility</a><a href='next-steps.html'>Next steps</a><a class='cta' href='documents.html'>Documents</a></nav>
 </div></header>
 <div class='banner' id='top'>CONCEPTUAL PLANNING DOCUMENT — NOT FOR CONSTRUCTION, PERMITTING OR BIDDING</div>
 <main id='main'>
@@ -55,6 +55,74 @@
 <p class='small' style='margin:0 0 8px'>Includes</p><ul><li>4-lane ~200 m track (red) with a natural grass field</li></ul><a class='go' href='option-1.html'>See the base bid</a></article>
 </div>
 </div></section>
+
+<section class='paper' id='planner' aria-labelledby='planner-h'><div class='wrap'>
+<style>
+#planner .cp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+#planner fieldset{border:1px solid var(--rule);border-radius:10px;padding:18px 20px;margin:0 0 18px;background:#fff}
+#planner legend{font:700 13px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--red);padding:0 6px}
+#planner label.opt{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:start;padding:12px 4px;border-top:1px solid var(--rule);cursor:pointer}
+#planner label.opt:first-of-type{border-top:0}
+#planner label.opt input{width:18px;height:18px;margin-top:3px;accent-color:var(--red)}
+#planner .nm{font-weight:700}
+#planner .ds{display:block;color:var(--muted);font-size:15px;line-height:1.4}
+#planner .pr{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+#planner .base{display:flex;justify-content:space-between;gap:12px;padding:4px}
+#planner .sum{position:sticky;top:90px;background:#313134;color:#fff;border-radius:10px;padding:26px 26px 22px}
+#planner .sum .lab{font:700 13px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#f2d0d7;margin:0}
+#planner .sum .big{font:800 clamp(38px,4.4vw,56px)/1.05 var(--head);margin:8px 0 6px;font-variant-numeric:tabular-nums}
+#planner .sum .rng{color:#ddd;margin:0 0 16px}
+#planner .sum ul{list-style:none;padding:0;margin:0 0 14px;border-top:1px solid #55555a}
+#planner .sum li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #55555a;font-size:15px}
+#planner .sum li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+#planner .sum .fine{font-size:13px;color:#cfcfd4;margin:0}
+#planner button{font:600 14px var(--body);background:none;border:1px solid #888;color:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;margin-top:12px}
+@media (max-width:860px){#planner .cp{grid-template-columns:1fr}#planner .sum{position:static}}
+</style>
+<div class='head'><div><p class='kicker'>Cost planner</p><h2 id='planner-h'>Build your budget</h2></div>
+<p class='lede'>Start from the base bid, then add the alternates you want. The total updates as you choose. Figures are budgetary, price to owner.</p></div>
+<div class='cp'>
+<form id='cp-form' onsubmit='return false'>
+<fieldset><legend>Base bid (included)</legend>
+<div class='base'><span><span class='nm'>200 m, 4-lane track and irrigated infield</span><span class='ds'>Asphalt track with Beynon BSS 100 surfacing (red), 6 in x 12 in concrete inside curb, infield regraded with an automatic irrigation system.</span></span><span class='pr'>$379,005</span></div>
+</fieldset>
+<fieldset><legend>Track surfacing (choose one)</legend>
+<label class='opt'><input type='radio' name='surf' value='0' checked><span><span class='nm'>BSS 100, in the base bid</span><span class='ds'>Beynon BSS 100 track surfacing, 1,246 SY.</span></span><span class='pr'>included</span></label>
+<label class='opt'><input type='radio' name='surf' value='3'><span><span class='nm'>Alternate 3: upgrade to BSS 200</span><span class='ds'>Beynon BSS 200 in place of BSS 100.</span></span><span class='pr'>+$22,987</span></label>
+<label class='opt'><input type='radio' name='surf' value='4'><span><span class='nm'>Alternate 4: upgrade to BSS 300</span><span class='ds'>Beynon BSS 300 in place of BSS 100.</span></span><span class='pr'>+$80,452</span></label>
+</fieldset>
+<fieldset><legend>Other alternates (add any)</legend>
+<label class='opt'><input type='checkbox' name='alt' value='5'><span><span class='nm'>Alternate 5: grass seeding</span><span class='ds'>Hydroseed the infield and the 10 ft restoration strip, 32,210 SF.</span></span><span class='pr'>+$36,292</span></label>
+<label class='opt'><input type='checkbox' name='alt' value='1'><span><span class='nm'>Alternate 1: inside-curb drainage</span><span class='ds'>6 in perforated collector along the inside curb (650 LF), 4 cleanouts, connection to the existing storm line.</span></span><span class='pr'>+$26,421</span></label>
+<label class='opt'><input type='checkbox' name='alt' value='2'><span><span class='nm'>Alternate 2: outside concrete curb</span><span class='ds'>6 in x 12 in concrete curb at the track's outside edge, 751 LF.</span></span><span class='pr'>+$25,224</span></label>
+</fieldset>
+</form>
+<aside class='sum' aria-live='polite'>
+<p class='lab'>Your planned budget</p>
+<p class='big' id='cp-total'>$379,005</p>
+<p class='rng' id='cp-range'>Range $303K – $445K</p>
+<ul id='cp-list'></ul>
+<p class='fine'>Expected values, price to owner, with contractor fees, contingency and escalation. The range adds each item's low and high. Budgetary only; not a bid or quotation.</p>
+<button type='button' id='cp-reset'>Reset to base bid</button>
+</aside>
+</div>
+<script>
+(function(){
+var B={n:'Base bid (BSS 100)',l:303443,e:379005,h:444753};
+var A={1:{n:'Alt 1: inside-curb drainage',l:21016,e:26421,h:30956},2:{n:'Alt 2: outside curb',l:20064,e:25224,h:29553},
+3:{n:'Alt 3: BSS 200 upgrade',l:16081,e:22987,h:29845},4:{n:'Alt 4: BSS 300 upgrade',l:56283,e:80452,h:104458},5:{n:'Alt 5: grass seeding',l:28868,e:36292,h:42521}};
+var f=document.getElementById('cp-form'),$=function(v){return '$'+Math.round(v).toLocaleString('en-US')},k=function(v){return '$'+Math.round(v/1000)+'K'};
+function upd(){var it=[B],s=f.querySelector('input[name=surf]:checked').value;if(s!=='0')it.push(A[s]);
+[].forEach.call(f.querySelectorAll('input[name=alt]:checked'),function(c){it.push(A[c.value])});
+var l=0,e=0,h=0,ul=document.getElementById('cp-list');ul.innerHTML='';
+it.forEach(function(x){l+=x.l;e+=x.e;h+=x.h;var li=document.createElement('li');li.innerHTML='<span>'+x.n+'</span><span>'+$(x.e)+'</span>';ul.appendChild(li)});
+document.getElementById('cp-total').textContent=$(e);document.getElementById('cp-range').textContent='Range '+k(l)+' – '+k(h);}
+f.addEventListener('change',upd);
+document.getElementById('cp-reset').addEventListener('click',function(){f.reset();upd()});upd();
+})();
+</script>
+</div></section>
+
 
 <section class='paper' id='status' aria-labelledby='status-h'><div class='wrap'>
 <div class='head'><div><p class='kicker rv'>Where things stand</p><h2 id='status-h' class='rv' style='--d:80ms'>Proposals under consideration.</h2></div>
