@@ -461,9 +461,9 @@ nav a.cta{border-radius:999px}
 .kicker::before{border-radius:3px}
 .go-card,.opt-card,.doc-group a{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .go-card:hover,.opt-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(16,12,22,.12)}
+.note,.who,.risk,.fig-cap,.banner-note,.study-grid > *{border-radius:var(--r-md)}
+@media print{.js .mv,.js .rv,.js .rv-f,.js .settle img{opacity:1!important;transform:none!important;transition:none!important}}
 
 /* accent colours from the track colour */
 :root{--purple:#9e1b32;--purple-hi:#d0465f;--lavender:#f2d0d7}
 .hero .kicker,.dark .kicker,.photo-band .kicker,.panel h3,.doc-group h3,.phase h3 span{color:#f2d0d7}
-.note,.who,.risk,.fig-cap,.banner-note,.study-grid > *{border-radius:var(--r-md)}
-@media print{.js .mv,.js .rv,.js .rv-f,.js .settle img{opacity:1!important;transform:none!important;transition:none!important}}
