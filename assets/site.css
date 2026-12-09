@@ -463,6 +463,15 @@ nav a.cta{border-radius:999px}
 .go-card:hover,.opt-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(16,12,22,.12)}
 .note,.who,.risk,.fig-cap,.banner-note,.study-grid > *{border-radius:var(--r-md)}
 @media print{.js .mv,.js .rv,.js .rv-f,.js .settle img{opacity:1!important;transform:none!important;transition:none!important}}
+/* site research memo shown inline on Site & feasibility (0.7.5) */
+.memo-sec{margin-top:48px}
+.memo-sec h4{font:900 clamp(20px,2.2vw,26px)/1.15 var(--display,var(--body));margin:0 0 var(--s-2);letter-spacing:-.01em}
+.memo-p{max-width:80ch;line-height:1.55;margin:var(--s-3) 0 0}
+.feas-sum .memo-p{margin:0 0 var(--s-2)}
+.memo-ul{margin:var(--s-2) 0 0;padding-left:1.1em}.memo-ul li{margin:0 0 var(--s-2);line-height:1.5;max-width:80ch}
+.memo-src{margin-top:40px;border-top:1px solid var(--rule);padding-top:var(--s-3)}
+.memo-src summary{cursor:pointer;font:700 13px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase}
+.memo-src ul{margin:var(--s-3) 0 0;padding-left:1.1em;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 
 /* accent colours from the track colour */
 :root{--purple:#9e1b32;--purple-hi:#d0465f;--lavender:#f2d0d7}
