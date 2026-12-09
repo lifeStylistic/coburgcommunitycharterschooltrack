@@ -81,6 +81,17 @@
 #planner .cp-act button{margin:0}
 #planner #cp-pdf,#planner #cp-mail{background:#b20838;border-color:#b20838}
 #cp-printhead{display:none}
+#planner .cp-det{margin-top:28px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:14px 20px}
+#planner .cp-det summary{font:700 13px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--red);cursor:pointer;padding:4px 0}
+#planner .cp-tw{overflow-x:auto}
+#planner .cp-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+#planner .cp-tbl th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid #313134;padding:6px 8px}
+#planner .cp-tbl td{padding:6px 8px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+#planner .cp-tbl .r{text-align:right;white-space:nowrap}
+#planner .cp-tbl tr.grp td{font-weight:700;background:#f4f2ee;border-bottom:1px solid #d9d9d9}
+#planner .cp-tbl tr.sub td{font-weight:700}
+#planner .cp-tbl tr.tot td{font-weight:800;border-top:2px solid #313134;border-bottom:0}
+#planner .fine2{font-size:13px;color:var(--muted);margin:10px 0 0}
 @media print{
  body.cp-print > *:not(main){display:none!important}
  body.cp-print main > *:not(#planner){display:none!important}
@@ -92,6 +103,10 @@
  body.cp-print #cp-form{display:none!important}
  body.cp-print #planner .sum{max-width:none}
  body.cp-print #cp-not{display:block!important}
+ body.cp-print #planner .cp-det{display:block!important;border:0;padding:0;margin-top:16px}
+ body.cp-print #planner .cp-det summary{list-style:none}
+ body.cp-print #planner .cp-tbl{font-size:10.5px}
+ body.cp-print #planner .cp-tbl tr{break-inside:avoid}
  body.cp-print #planner .sum{position:static;background:#fff!important;color:#000!important;border:2px solid #313134}
  body.cp-print #planner .sum *{color:#000!important}
  body.cp-print #planner .sum ul,body.cp-print #planner .sum li{border-color:#999!important}
@@ -129,11 +144,16 @@
 <div class='cp-act'><button type='button' id='cp-pdf'>Save as PDF</button><button type='button' id='cp-mail'>Email this budget</button><button type='button' id='cp-reset'>Reset to base bid</button></div>
 </aside>
 </div>
+<details class='cp-det' id='cp-det' open><summary>Line-item detail</summary>
+<div class='cp-tw'><table class='cp-tbl'><thead><tr><th>Item</th><th class='r'>Qty</th><th>Unit</th><th class='r'>Low</th><th class='r'>Expected</th><th class='r'>High</th></tr></thead><tbody id='cp-tb'></tbody></table></div>
+<p class='fine2'>Each line is price to owner: the line's cost with its share of contractor fees, contingency and escalation. Lines add to the totals above.</p>
+</details>
 <script>
 (function(){
-var B={n:'Base bid (BSS 100)',l:303443,e:379005,h:444753};
-var A={1:{n:'Alt 1: inside-curb drainage',l:21016,e:26421,h:30956},2:{n:'Alt 2: outside curb',l:20064,e:25224,h:29553},
-3:{n:'Alt 3: BSS 200 upgrade',l:16081,e:22987,h:29845},4:{n:'Alt 4: BSS 300 upgrade',l:56283,e:80452,h:104458},5:{n:'Alt 5: grass seeding',l:28868,e:36292,h:42521}};
+var B={n:'Base bid (BSS 100)',l:303443,e:379005,h:444753,id:'base'};
+var LN={"base": [{"item": "Beynon BSS 100 track surfacing incl. striping, red", "qty": 1246, "unit": "SY", "low": 76725, "exp": 110288, "high": 142298}, {"item": "Remove existing small goals", "qty": 2, "unit": "EA", "low": 2570, "exp": 3259, "high": 3869}, {"item": "Track excavation / cut-fill, spoils placed on site", "qty": 415, "unit": "CY", "low": 10424, "exp": 11238, "high": 11600}, {"item": "Subgrade proof roll / recompact", "qty": 11212, "unit": "SF", "low": 1724, "exp": 2187, "high": 2596}, {"item": "Separation geotextile, track oval", "qty": 1246, "unit": "SY", "low": 3235, "exp": 4103, "high": 4871}, {"item": "8in aggregate base, track", "qty": 11212, "unit": "SF", "low": 30170, "exp": 38265, "high": 45422}, {"item": "Proof roll aggregate base before paving", "qty": 1, "unit": "LS", "low": 1039, "exp": 1317, "high": 1564}, {"item": "2.5in asphalt paving, track", "qty": 11212, "unit": "SF", "low": 56963, "exp": 72247, "high": 85760}, {"item": "Inside concrete curb, 6in x 12in", "qty": 650, "unit": "LF", "low": 15189, "exp": 19265, "high": 22868}, {"item": "6in rock under curb", "qty": 650, "unit": "LF", "low": 3123, "exp": 3961, "high": 4702}, {"item": "Infield subgrade regrade & compact", "qty": 2744, "unit": "SY", "low": 13715, "exp": 17395, "high": 20648}, {"item": "Automatic irrigation system, infield", "qty": 24700, "unit": "SF", "low": 88566, "exp": 95480, "high": 98555}], "alts": {"1": [{"item": "6in perforated collector at inside curb", "qty": 650, "unit": "LF", "low": 14604, "exp": 18360, "high": 21511}, {"item": "Collector cleanouts", "qty": 4, "unit": "EA", "low": 3201, "exp": 4024, "high": 4715}, {"item": "Connect to existing storm line", "qty": 1, "unit": "EA", "low": 3211, "exp": 4037, "high": 4730}], "2": [{"item": "Outside concrete curb, 6in x 12in", "qty": 751, "unit": "LF", "low": 16642, "exp": 20922, "high": 24513}, {"item": "6in rock under outside curb", "qty": 751, "unit": "LF", "low": 3422, "exp": 4302, "high": 5040}], "3": [{"item": "Beynon BSS 200 in place of BSS 100", "qty": 1246, "unit": "SY", "low": 16081, "exp": 22987, "high": 29845}], "4": [{"item": "Beynon BSS 300 in place of BSS 100", "qty": 1246, "unit": "SY", "low": 56283, "exp": 80452, "high": 104458}], "5": [{"item": "Hydroseed infield + restoration strip", "qty": 32210, "unit": "SF", "low": 28868, "exp": 36292, "high": 42521}]}};
+var A={1:{id:'1',n:'Alt 1: inside-curb drainage',l:21016,e:26421,h:30956},2:{id:'2',n:'Alt 2: outside curb',l:20064,e:25224,h:29553},
+3:{id:'3',n:'Alt 3: BSS 200 upgrade',l:16081,e:22987,h:29845},4:{id:'4',n:'Alt 4: BSS 300 upgrade',l:56283,e:80452,h:104458},5:{id:'5',n:'Alt 5: grass seeding',l:28868,e:36292,h:42521}};
 var f=document.getElementById('cp-form'),$=function(v){return '$'+Math.round(v).toLocaleString('en-US')},k=function(v){return '$'+Math.round(v/1000)+'K'};
 function upd(){var it=[B],s=f.querySelector('input[name=surf]:checked').value;if(s!=='0')it.push(A[s]);
 [].forEach.call(f.querySelectorAll('input[name=alt]:checked'),function(c){it.push(A[c.value])});
@@ -141,6 +161,11 @@ var l=0,e=0,h=0,ul=document.getElementById('cp-list');ul.innerHTML='';
 it.forEach(function(x){l+=x.l;e+=x.e;h+=x.h;var li=document.createElement('li');li.innerHTML='<span>'+x.n+'</span><span>'+$(x.e)+'</span>';ul.appendChild(li)});
 document.getElementById('cp-total').textContent=$(e);document.getElementById('cp-range').textContent='Range '+k(l)+' – '+k(h);
 var sel=it.map(function(x){return x.n}),no=[1,2,3,4,5].map(function(i){return A[i]}).filter(function(x){return sel.indexOf(x.n)<0});
+var tb=document.getElementById('cp-tb'),rows='',n=function(v){return Math.round(v).toLocaleString('en-US')};
+it.forEach(function(x){var ls=x.id==='base'?LN.base:LN.alts[x.id];rows+='<tr class="grp"><td colspan="6">'+x.n+'</td></tr>';
+ls.forEach(function(r){rows+='<tr><td>'+r.item+'</td><td class="r">'+n(r.qty)+'</td><td>'+r.unit+'</td><td class="r">'+$(r.low)+'</td><td class="r">'+$(r.exp)+'</td><td class="r">'+$(r.high)+'</td></tr>'});
+if(ls.length>1)rows+='<tr class="sub"><td colspan="3">Subtotal</td><td class="r">'+$(x.l)+'</td><td class="r">'+$(x.e)+'</td><td class="r">'+$(x.h)+'</td></tr>'});
+tb.innerHTML=rows+'<tr class="tot"><td colspan="3">Planned budget</td><td class="r">'+$(l)+'</td><td class="r">'+$(e)+'</td><td class="r">'+$(h)+'</td></tr>';
 document.getElementById('cp-not').textContent=no.length?'Not selected: '+no.map(function(x){return x.n+' ('+$(x.e)+')'}).join('; ')+'.':'';}
 f.addEventListener('change',upd);
 document.getElementById('cp-reset').addEventListener('click',function(){f.reset();upd()});upd();
@@ -152,7 +177,8 @@ document.getElementById('cp-pdf').addEventListener('click',function(){
 window.addEventListener('afterprint',function(){document.body.classList.remove('cp-print')});
 document.getElementById('cp-mail').addEventListener('click',function(){
  var it=items(),l=0,e=0,h=0,lines=[];
- it.forEach(function(x){l+=x.l;e+=x.e;h+=x.h;lines.push('- '+x.n+': '+$(x.e))});
+ it.forEach(function(x){l+=x.l;e+=x.e;h+=x.h;lines.push(x.n+': '+$(x.e));
+ (x.id==='base'?LN.base:LN.alts[x.id]).forEach(function(r){lines.push('   - '+r.item+' ('+Math.round(r.qty).toLocaleString('en-US')+' '+r.unit+'): '+$(r.exp))})});
  var body='Coburg Community Charter School - track and grass field\nCost planner selection (Beynon Sports)\n\n'+lines.join('\n')+
   '\n\nPlanned budget (Expected): '+$(e)+'\nRange: '+k(l)+' - '+k(h)+
   '\n\nExpected values, price to owner, with contractor fees, contingency and escalation. Budgetary only; not a bid or quotation.\n'+
